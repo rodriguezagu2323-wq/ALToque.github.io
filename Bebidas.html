@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlToque</title>
+    <link rel="shortcut icon" href="imagenes/logo oficial.png" type="image/png">
+    <title>ALToque - Pedido de Comida</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif ;
+            margin: 0;
+            padding: 0;
+            background-color: #c06d0d;
+        }
+        header {
+            background-color: #222020;
+            color: rgb(139, 202, 66);
+            padding: 5px;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border-radius: 10px;
+            
+        }
+        .container:hover{
+            box-shadow: 0 10px 20px  rgba(0, 0, 0, 0.20);
+        }
+        .producto {
+            margin-bottom: 10px;
+        }
+        button {
+            background-color: #af4c4c;
+            color: rgb(51, 6, 6);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .resumen {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e2e2e2;
+        }
+        .total {
+            font-size: 1.2em;
+            font-weight: bold;
+        } 
+        .Contacto{
+            display: inline-block;
+            margin: 0 15px;  
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="imagenes/logo oficial.png" alt="logo" width="80">
+    <h1>¡Bienvenido a ALToque!</h1>
+    <p>Selecciona tus platos y paga al instante</p>  
+    <div class="Contacto">
+        <nav>
+           <li> <a href="ALToque - Pedido de Comida.html">Comidas</a></li>
+           <li><a href="Bebidas.html">Bebidas</a></li>
+           <li><a href="contacto.html">Contacto</a></li>
+        </nav>
+    </div>
+    
+</header>
+<h2>Selecciona tu comida</h2>
+<div class="container">
+    <div class="producto">
+        <img src="imagenes/pepsi.jfif" alt="pepsi" width="220">
+        <label for="pepsi">pepsi ($1)</label>
+        <input type="number" id="pepsi" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/coca cola.jfif" alt="coca cola" width="220">
+        <label for="cocacola">coca cola ($3)</label>
+        <input type="number" id="cocacola" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/descarga.jfif" alt="doble cola" width="220">
+        <label for="doblecola">doble cola ($3)</label>
+        <input type="number" id="doblecola" value="0" min="0">
+        
+    </div>
+    <div class="producto">
+        <img src="imagenes/fantaa.jfif" alt="fanta" width="220">
+        <label for="fanta">fanta (3$)</label>
+        <input type="number" id="fanta" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/7up.jfif" alt="7up" width="220">
+        <label for="sevenup">7up (3$)</label>
+        <input type="number" id="sevenup" value="0" min="0">
+    </div>
+    
+ <div class="producto">
+        <img src="imagenes/quilmes.webp" alt="quilmes" width="220">
+        <label for="quilmes"> quilmes (3$)</label>
+        <input type="number" id="quilmes" value="0" min="0">
+    </div>
+    
+</div>
+    <button onclick="finalizarPedido()">Finalizar Pedido</button>
+<div class="resumen" id="resumen" style="display:none;">
+        <h3>Resumen de tu Pedido:</h3>
+        <ul id="detallePedido"></ul>
+        <p class="total" id="total"></p>
+        <label for="pago">¿Cómo deseas pagar?</label>
+        <select id="pago">
+            <option value="tarjeta">Tarjeta de Crédito</option>
+            <option value="efectivo">Efectivo</option>
+        </select>
+        <button onclick="confirmarPago()">Confirmar Pago</button>
+    </div>
+<script>
+window.onload = function() {
+    const pedidoGuardado = localStorage.getItem('pedidoBedidas');
+    if (pedidoGuardado) {
+        const productos = JSON.parse(pedidoGuardado);
+        productos.forEach(producto => {
+            if (document.getElementById(producto.nombre.toLowerCase())) {
+                document.getElementById(producto.nombre.toLowerCase()).value = producto.cantidad;
+            }
+        });
+    }
+}
+
+    function finalizarPedido() {
+        const pepsi = document.getElementById('pepsi').value;
+        const cocacola = document.getElementById('cocacola').value;
+        const doblecola = document.getElementById('doblecola').value;
+        const fanta=document.getElementById('fanta').value;
+        const sevenup=document.getElementById('sevenup').value;
+        const quilmes=document.getElementById('quilmes').value;
+        
+
+
+        const productos = [
+            { nombre: "Pepsi", precio: 1, cantidad: pepsi },
+            { nombre: "Coca cola", precio: 3, cantidad: cocacola },
+            { nombre: "Doble cola", precio: 3, cantidad: doblecola },
+            { nombre: "Fanta", precio: 3, cantidad: fanta },
+            {nombre: "7up", precio:3, cantidad: sevenup },
+            {nombre: "Quilmes", precio:3, cantidad: quilmes}
+        ];
+
+        localStorage.setItem('pedidoBebidas', JSON.stringify(productos));
+
+        const pedidoComida = JSON.parse(localStorage.getItem('pedidoComida')) || [];
+        const pedidoBebidas = productos;
+        const pedidoCompleto = pedidoComida.concat(pedidoBebidas);
+
+
+
+        let total = 0;
+        let detalles = "";
+         pedidoCompleto.forEach(producto => {
+            if (producto.cantidad > 0) {
+                detalles += `<li>${producto.nombre} x${producto.cantidad} - $${producto.precio * producto.cantidad}</li>`;
+                total += producto.precio * producto.cantidad;
+            }
+        });
+
+
+        if (total > 0) {
+            document.getElementById('detallePedido').innerHTML = detalles;
+            document.getElementById('total').innerText = "Total a Pagar: $" + total;
+            document.getElementById('resumen').style.display = 'block';
+           
+        } else {
+            alert("Por favor selecciona al menos un producto.");
+        }
+    }
+
+    function confirmarPago() {
+        const metodoPago = document.getElementById('pago').value;
+        alert("Tu pedido ha sido confirmado. Elige pagar con " + metodoPago);
+    }
+    localStorage.removeItem('pedidoComida');
+    localStorage.removeItem('pedidoBebidas');
+</script>
+
+
+
+</body></html>

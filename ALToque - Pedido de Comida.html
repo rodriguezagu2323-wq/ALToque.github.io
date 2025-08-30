@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlToque</title>
+    <link rel="shortcut icon" href="imagenes/logo oficial.png" type="image/png">
+    <title>ALToque - Pedido de Comida</title>
+    <style>
+        body {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif ;
+            margin: 0;
+            padding: 0;
+            background-color: #c06d0d;
+        }
+        header {
+            background-color: #222020;
+            color: rgb(139, 202, 66);
+            padding: 5px;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border-radius: 10px;
+            
+        }
+        button {
+            background-color: #af4c4c;
+            color: rgb(51, 6, 6);
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .resumen {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e2e2e2;
+        }
+        .total {
+            font-size: 1.2em;
+            font-weight: bold;
+        } 
+        .Contacto{
+            display: inline-block;
+            margin: 0 15px;  
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="imagenes/logo oficial.png" alt="logo" width="80">
+    <h1>¡Bienvenido a ALToque!</h1>
+    <p>Selecciona tus platos y paga al instante</p>  
+    <div class="Contacto">
+        <nav>
+            <ul>
+                <li> <a href="ALToque - Pedido de Comida.html">Comidas</a></li>
+                <li><a href="Bebidas.html">Bebidas</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </div>
+    
+</header>
+<h2>Selecciona tu comida</h2>
+<div class="container">
+    <div class="producto">
+        <img src="imagenes/pizza.jpg" alt="pizza" width="220">
+        <label for="pizza">Pizza ($10)</label>
+        <input type="number" id="pizza" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/hamburgesa.jpg" alt="hamburguesa" width="220">
+        <label for="hamburguesa">Hamburguesa ($8)</label>
+        <input type="number" id="hamburguesa" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/ensalada.jpg" alt="ensalada" width="220">
+        <label for="ensalada">Ensalada ($6)</label>
+        <input type="number" id="ensalada" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/tacos.jpg" alt="tacos" width="220">
+        <label for="tacos">Tacos ($7)</label>
+        <input type="number" id="tacos" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/sushi.jfif" alt="sushi" width="220">
+        <label for="sushi">Sushi ($8)</label>
+        <input type="number" id="sushi" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/milanesa.jpg" alt="milanesa" width="220">
+        <label for="milanesa">Milanesa ($10)</label>
+        <input type="number" id="milanesa" value="0" min="0">
+    </div>
+     <div class="producto">
+        <img src="imagenes/choripan.jfif" alt="choripan" width="220">
+        <label for="choripan">Choripan ($15)</label>
+        <input type="number" id="choripan" value="0" min="0">
+    </div>
+     <div class="producto">
+        <img src="imagenes/empanadas.jfif" alt="empanadas" width="220">
+        <label for="milanesa">empanadas ($10)</label>
+        <input type="number" id="empanadas" value="0" min="0">
+    </div>
+    <div class="producto">
+        <img src="imagenes/locro.jfif" alt="locro" width="220">
+        <label for="locro">Locro ($5)</label>
+        <input type="number" id="locro" value="0" min="0">
+    </div>
+
+    
+</div>
+    <button onclick="finalizarPedido()">Finalizar Pedido</button>
+<div class="resumen" id="resumen" style="display:none;">
+        <h3>Resumen de tu Pedido:</h3>
+        <ul id="detallePedido"></ul>
+        <p class="total" id="total"></p>
+        <label for="pago">¿Cómo deseas pagar?</label>
+        <select id="pago">
+            <option value="tarjeta">Tarjeta de Crédito</option>
+            <option value="efectivo">Efectivo</option>
+        </select>
+        <button onclick="confirmarPago()">Confirmar Pago</button>
+    </div>
+<script>
+    window.onload = function() {
+    const pedidoGuardado = localStorage.getItem('pedidoComida');
+    if (pedidoGuardado) {
+        const productos = JSON.parse(pedidoGuardado);
+        productos.forEach(producto => {
+            if (document.getElementById(producto.nombre.toLowerCase())) {
+                document.getElementById(producto.nombre.toLowerCase()).value = producto.cantidad;
+            }
+        });
+    }
+}
+
+    function finalizarPedido() {
+        const pizza = document.getElementById('pizza').value;
+        const hamburguesa = document.getElementById('hamburguesa').value;
+        const ensalada = document.getElementById('ensalada').value;
+        const tacos=document.getElementById('tacos').value;
+        const sushi=document.getElementById('sushi').value;
+        const milanesa=document.getElementById('milanesa').value;
+        const choripan=document.getElementById('choripan').value;
+        const empanadas=document.getElementById('empanadas').value;
+        const locro=document.getElementById('locro').value;
+        
+
+        const productos = [
+            {nombre: "Pizza", precio: 10, cantidad: pizza },
+            {nombre: "Hamburguesa", precio: 8, cantidad: hamburguesa },
+            {nombre: "Ensalada", precio: 6, cantidad: ensalada },
+            {nombre: "Tacos", precio: 7, cantidad: tacos },
+            {nombre: "Sushi", precio:8, cantidad: sushi },
+            {nombre: "Milanesa", precio:10, cantidad: milanesa },
+            {nombre: "Choripan", precio:15, cantidad: choripan },
+            {nombre: "Empanadas", precio:10, cantidad: empanadas },
+            {nombre: "Locro", precio:5, cantidad: locro }
+
+        ];
+
+        let total = 0;
+        let detalles = "";
+        productos.forEach(producto => {
+            if (producto.cantidad > 0) {
+                detalles += `<li>${producto.nombre} x${producto.cantidad} - $${producto.precio * producto.cantidad}</li>`;
+                total += producto.precio * producto.cantidad;
+            }
+        });
+
+        if (total > 0) {
+            document.getElementById('detallePedido').innerHTML = detalles;
+            document.getElementById('total').innerText = "Total a Pagar: $" + total;
+            document.getElementById('resumen').style.display = 'block';
+            localStorage.setItem('pedidoComida', JSON.stringify(productos));
+
+        } else {
+            alert("Por favor selecciona al menos un producto.");
+        }
+    }
+
+    function confirmarPago() {
+        const metodoPago = document.getElementById('pago').value;
+        alert("Tu pedido ha sido confirmado. Elige pagar con " + metodoPago);
+    }
+</script>
+
+
+
+</body>
+</html>
